@@ -27,6 +27,12 @@ flowchart LR
 | `/ErrandService/**` | `lb://ERRANDSERVICE` |
 | `/users/**` | `lb://users` |
 
+## 고객센터 요청 예시
+
+공지사항과 FAQ, 문의 API는 `/customercare` 경로를 공유합니다. [라우팅 규칙](https://github.com/hinoky4693/GateWayServer/blob/main/src/main/java/com/dowadream/gateway/config/CustomRoute.java#L21-L29)에서 해당 경로의 GET, POST, PUT, DELETE 요청을 `lb://CUSTOMERCARE`로 전달합니다.
+
+제가 담당한 [고객센터의 답변 등록 로직](https://github.com/hinoky4693/CustomerCare/blob/main/src/main/java/com/dowadream/customercare/serviceImpl/InquiryServiceImpl.java#L120-L180)에서는 문의가 있는지, 기존 답변이 있는지 확인합니다.
+
 ## Code Guide
 
 - [Route configuration](src/main/java/com/dowadream/gateway/config/CustomRoute.java)
